@@ -1,0 +1,6 @@
+{
+  "name": "EcoTrack",
+  "description": "Building-level water, electricity, and waste tracking console to log waste streams, monitor utility meters, and verify resource savings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

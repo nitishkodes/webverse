@@ -1,0 +1,590 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoTrack — Track Waste, Water &amp; Electricity</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="70c29b3f5a6517dc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#22C55E',
+        'on-primary': '#0A0A0A',
+        'accent': '#4ADE80',
+        'on-accent': '#0A0A0A',
+        'surface': '#0A0A0A',
+        'on-surface': '#FFFFFF',
+        'surface-card': '#141414',
+        'on-surface-card': '#FFFFFF',
+        'surface-elevated': '#1C1B1B',
+        'on-surface-elevated': '#FFFFFF',
+        'on-surface-muted': '#A3A3A3',
+        'outline': '#262626',
+        'outline-active': '#22C55E',
+        'success': '#22C55E',
+        'on-success': '#0A0A0A',
+        'error': '#FF5449',
+        'on-error': '#0A0A0A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'full': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Roboto"', 'sans-serif'],
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+        'mono': ['"Roboto Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&amp;family=Roboto:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <canvas id="global-node-web" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-100"></canvas>
+  <div class="relative z-10 min-h-screen flex flex-col bg-transparent text-on-surface">
+
+    <!-- Top Navigation -->
+    <header class="w-full border-b border-outline bg-surface/85 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <!-- Logo -->
+        <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+          <svg aria-hidden="true" class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+            <rect x="3" y="3" width="18" height="18"></rect>
+            <path d="M8 12H16M12 8V16"></path>
+          </svg>
+          <span class="font-headline text-title-md tracking-tight uppercase text-on-surface" data-design-text-token="title-md">EcoTrack</span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#features" class="font-label text-label-lg uppercase text-on-surface-muted transition-colors duration-state-change ease-state-change hover:text-on-surface" data-design-text-token="label-lg">Features</a>
+          <a href="#how-it-works" class="font-label text-label-lg uppercase text-on-surface-muted transition-colors duration-state-change ease-state-change hover:text-on-surface" data-design-text-token="label-lg">How it works</a>
+          <a href="../auth/EcoTrackLogin.html" class="font-label text-label-lg uppercase text-on-surface-muted transition-colors duration-state-change ease-state-change hover:text-on-surface" data-design-text-token="label-lg">Login</a>
+        </nav>
+
+        <!-- Desktop Primary CTA + Mobile Toggle -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="window.location.href=&#39;../auth/EcoTrackLogin.html&#39;" class="inline-flex items-center justify-center bg-primary text-on-primary border border-outline-active rounded-none px-gutter-md py-gutter-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span data-design-text-token="label-lg">Get Started</span>
+          </button>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center bg-surface-card/90 text-on-surface border border-outline rounded-none p-gutter-sm transition-colors duration-state-change ease-state-change hover:border-outline-active hover:text-accent">
+            <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M4 7H20M4 12H20M4 17H20"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-outline bg-surface-card/90 px-page-margin py-gutter-md">
+        <nav aria-label="Mobile" class="flex flex-col gap-gutter-md">
+          <a href="#features" class="font-label text-label-lg uppercase text-on-surface-muted hover:text-on-surface" data-design-text-token="label-lg">Features</a>
+          <a href="#how-it-works" class="font-label text-label-lg uppercase text-on-surface-muted hover:text-on-surface" data-design-text-token="label-lg">How it works</a>
+          <a href="../auth/EcoTrackLogin.html" class="font-label text-label-lg uppercase text-on-surface-muted hover:text-on-surface" data-design-text-token="label-lg">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="max-w-7xl mx-auto px-page-margin py-section lg:py-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Hero Copy -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg items-start">
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs bg-surface-card/90 text-accent border border-outline-active rounded-none px-gutter-sm py-gutter-xs font-label text-label-sm uppercase">
+                <span data-design-text-token="label-sm">Static Telemetry · v2.4</span>
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">
+                Last updated: Dec 8, 2026 · 21:00 PST
+              </span>
+            </div>
+
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Track what you use. Report what you waste. Save more.</h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">EcoTrack gives individuals and building operations a single static workspace to log waste streams, monitor water and electricity meters, and verify resource savings.</p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center bg-primary text-on-primary border border-outline-active rounded-none px-gutter-lg py-gutter-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span data-design-text-token="label-lg">Get Started</span>
+              </button>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#features" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-transparent text-on-surface border border-outline rounded-none px-gutter-lg py-gutter-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:border-outline-active hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span data-design-text-token="label-lg">Learn More</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Dashboard Preview -->
+          <div class="lg:col-span-6">
+            <div class="bg-surface-card/90 border border-outline-active rounded-none">
+              <div class="flex items-center justify-between px-gutter-md py-gutter-sm border-b border-outline">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Snapshot verified" class="inline-block w-2 h-2 bg-primary rounded-none"></span>
+                  <span class="font-mono text-mono-sm text-on-surface uppercase" data-design-text-token="mono-sm">Console Preview · North Tower</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">Snapshot 21:00</span>
+              </div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAx8TeJ7RChXfW_6ntl_aUKj3eRW0n9MSJsWwsltzM4qE3vjbsZ2Suy3bhbFqYhuqDr8kIsjTz6Tl-nDHCkybZkEt3L6B5LR-9qOt4or6ZcHEb7CRtV4Dn21tYliq9gwBHIZgB9cE0wb3XucnPCi238Z1Vo2WDwqhdw8iwzvIDD6lB9vwpwCzyVCg2210HszqMJ7Y8a3Uy0wRyG-_GmBwi6HQHitmGQO1-SJOm8oOujraNOw4IeNxIB2XvuQBiiKzcibAb" alt="EcoTrack dark mode dashboard showing electricity, water, and waste tracking charts" class="w-full aspect-video object-cover rounded-none block" data-stitch-original-src="b8798db21496055b===../../images/ecotrack_dashboard_preview.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Three-Column Features Row -->
+      <section id="features" class="border-t border-outline">
+        <div class="max-w-7xl mx-auto px-page-margin py-section">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-accent" data-design-text-token="label-sm">Core Capabilities</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Built for verifiable resource control.</h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted max-w-md text-pretty" data-design-text-token="body-md">
+              Every module outputs clean, auditable records with zero visual noise.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Feature 1: Waste Reporting -->
+            <!-- COMPONENT: card-outlined -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-card/90 text-on-surface-card border border-outline-active rounded-none p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <span class="font-label text-label-sm uppercase text-accent" data-design-text-token="label-sm">01 / Waste Reporting</span>
+                <svg aria-hidden="true" class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M4 7H20M9 7V4H15V7M6 7V20H18V7"></path>
+                </svg>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Waste Reporting</h3>
+                <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                  Log landfill, recycling, and organics by floor or unit in seconds. Tag haul weights and attach zone notes for facility audits.
+                </p>
+              </div>
+            </article>
+
+            <!-- Feature 2: Consumption Tracking -->
+            <!-- COMPONENT: card-outlined -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-card/90 text-on-surface-card border border-outline-active rounded-none p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <span class="font-label text-label-sm uppercase text-accent" data-design-text-token="label-sm">02 / Consumption Tracking</span>
+                <svg aria-hidden="true" class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M13 3L5 14H12L11 21L19 10H12L13 3Z"></path>
+                </svg>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Consumption Tracking</h3>
+                <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                  Track electricity in kilowatt-hours and water in liters across meters. Compare daily and monthly snapshots against targets.
+                </p>
+              </div>
+            </article>
+
+            <!-- Feature 3: Savings Record -->
+            <!-- COMPONENT: card-outlined -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-card/90 text-on-surface-card border border-outline-active rounded-none p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <span class="font-label text-label-sm uppercase text-accent" data-design-text-token="label-sm">03 / Savings Record</span>
+                <svg aria-hidden="true" class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M4 20H20M6 16V11M12 16V7M18 16V4"></path>
+                </svg>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Savings Record</h3>
+                <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                  Maintain a permanent ledger of kilowatt-hours, liters, and waste diverted from landfill with timestamped verification.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Step "How it works" Strip -->
+      <section id="how-it-works" class="border-t border-outline bg-surface/85">
+        <div class="max-w-7xl mx-auto px-page-margin py-section">
+          <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+            <span class="font-label text-label-sm uppercase text-accent" data-design-text-token="label-sm">Workflow</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">How it works</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 border border-outline rounded-none divide-y md:divide-y-0 md:divide-x divide-outline bg-surface-card/90">
+            <!-- Step 1 -->
+            <div class="p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <!-- COMPONENT: badge-numeric -->
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center bg-surface text-accent border border-outline-active rounded-none px-gutter-sm py-gutter-xs font-mono text-mono-sm tabular-nums">
+                  <span data-design-text-token="mono-sm">STEP 01</span>
+                </span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Connect your space</h3>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                Add your home, office floor, or building meters and define baseline waste streams.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <!-- COMPONENT: badge-numeric -->
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center bg-surface text-accent border border-outline-active rounded-none px-gutter-sm py-gutter-xs font-mono text-mono-sm tabular-nums">
+                  <span data-design-text-token="mono-sm">STEP 02</span>
+                </span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Report &amp; record</h3>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                Submit waste logs and review water and electricity meter snapshots in one place.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <!-- COMPONENT: badge-numeric -->
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center bg-surface text-accent border border-outline-active rounded-none px-gutter-sm py-gutter-xs font-mono text-mono-sm tabular-nums">
+                  <span data-design-text-token="mono-sm">STEP 03</span>
+                </span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Measure net savings</h3>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                Compare verified reductions month over month and export clean audit summaries.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Band -->
+      <section class="border-t border-b border-outline bg-surface-card/90">
+        <div class="max-w-7xl mx-auto px-page-margin py-section">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-gutter-lg mb-gutter-xl border-b border-outline">
+            <span class="font-label text-label-sm uppercase text-accent" data-design-text-token="label-sm">Verified Network Snapshot</span>
+            <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">Last updated: Dec 8, 2026 · 21:00 PST</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs border-l border-outline-active pl-gutter-lg">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-accent tabular-nums" data-design-text-token="headline-lg">14,820 kg</span>
+              <span class="font-label text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">Total Waste Reported</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs border-l border-outline-active pl-gutter-lg">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-accent tabular-nums" data-design-text-token="headline-lg">312,400 L</span>
+              <span class="font-label text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">Water Saved</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs border-l border-outline-active pl-gutter-lg">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-accent tabular-nums" data-design-text-token="headline-lg">48,950 kWh</span>
+              <span class="font-label text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">Energy Saved</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Call-to-Action -->
+      <section id="login" class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="bg-surface-card/90 border border-outline-active rounded-none p-gutter-xl lg:p-section flex flex-col md:flex-row md:items-center justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-xl">
+            <span class="font-label text-label-sm uppercase text-accent" data-design-text-token="label-sm">Ready to deploy</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Start tracking your building today.</h2>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              Set up your first meter and waste log in under three minutes.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center bg-primary text-on-primary border border-outline-active rounded-none px-gutter-lg py-gutter-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <span data-design-text-token="label-lg">Get Started</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center bg-transparent text-on-surface border border-outline rounded-none px-gutter-lg py-gutter-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:border-outline-active hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <span data-design-text-token="label-lg">Login</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline bg-surface/85">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <svg aria-hidden="true" class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+            <rect x="3" y="3" width="18" height="18"></rect>
+            <path d="M8 12H16M12 8V16"></path>
+          </svg>
+          <span class="font-headline text-label-lg uppercase text-on-surface" data-design-text-token="label-lg">EcoTrack</span>
+          <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">© 2026</span>
+        </div>
+
+        <nav aria-label="Footer" class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#features" class="font-label text-label-sm uppercase text-on-surface-muted hover:text-on-surface" data-design-text-token="label-sm">Features</a>
+          <a href="#how-it-works" class="font-label text-label-sm uppercase text-on-surface-muted hover:text-on-surface" data-design-text-token="label-sm">How it works</a>
+          <a href="../auth/EcoTrackLogin.html" class="font-label text-label-sm uppercase text-on-surface-muted hover:text-on-surface" data-design-text-token="label-sm">Login</a>
+          <a href="../error/EcoTrack404.html" class="font-label text-label-sm uppercase text-on-surface-muted hover:text-on-surface" data-design-text-token="label-sm">Privacy</a>
+          <a href="../error/EcoTrack404.html" class="font-label text-label-sm uppercase text-on-surface-muted hover:text-on-surface" data-design-text-token="label-sm">Terms</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          const isHidden = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      const canvas = document.getElementById('global-node-web');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const COLS = 9;
+      const ROWS = 6;
+      const HOVER_RADIUS = 190;
+      const CURSOR_LINKS = 6;
+      let width = 0;
+      let height = 0;
+      let nodes = [];
+      let edges = [];
+      let mouse = { x: -9999, y: -9999, active: false };
+      let rafId = null;
+
+      function seeded(i) {
+        const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+        return x - Math.floor(x);
+      }
+
+      function buildGraph() {
+        width = Math.max(1, window.innerWidth);
+        height = Math.max(1, window.innerHeight);
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        nodes = [];
+        const padX = width * 0.05;
+        const padY = height * 0.08;
+        const cellW = (width - padX * 2) / (COLS - 1);
+        const cellH = (height - padY * 2) / (ROWS - 1);
+        let idx = 0;
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const jx = (seeded(idx * 2 + 1) - 0.5) * cellW * 0.65;
+            const jy = (seeded(idx * 2 + 2) - 0.5) * cellH * 0.65;
+            const bx = padX + c * cellW + jx;
+            const by = padY + r * cellH + jy;
+            nodes.push({ bx: bx, by: by, x: bx, y: by, heat: 0 });
+            idx++;
+          }
+        }
+
+        const edgeSet = new Set();
+        edges = [];
+        for (let i = 0; i < nodes.length; i++) {
+          const dists = [];
+          for (let j = 0; j < nodes.length; j++) {
+            if (i === j) continue;
+            const dx = nodes[i].bx - nodes[j].bx;
+            const dy = nodes[i].by - nodes[j].by;
+            dists.push({ j: j, d: dx * dx + dy * dy });
+          }
+          dists.sort(function (a, b) { return a.d - b.d; });
+          for (let k = 0; k < 3; k++) {
+            const j = dists[k].j;
+            const key = i < j ? i + '-' + j : j + '-' + i;
+            if (!edgeSet.has(key)) {
+              edgeSet.add(key);
+              edges.push([i, j]);
+            }
+          }
+        }
+      }
+
+      function mixColor(t) {
+        const r = Math.round(38 + (74 - 38) * t);
+        const g = Math.round(38 + (222 - 38) * t);
+        const b = Math.round(38 + (128 - 38) * t);
+        return 'rgb(' + r + ',' + g + ',' + b + ')';
+      }
+
+      function mixNodeColor(t) {
+        const r = Math.round(34 + (74 - 34) * t);
+        const g = Math.round(197 + (222 - 197) * t);
+        const b = Math.round(94 + (128 - 94) * t);
+        return 'rgb(' + r + ',' + g + ',' + b + ')';
+      }
+
+      function step() {
+        let moving = false;
+        const closest = [];
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          let targetX = n.bx;
+          let targetY = n.by;
+          let targetHeat = 0;
+
+          if (mouse.active) {
+            const dx = mouse.x - n.bx;
+            const dy = mouse.y - n.by;
+            const dist = Math.hypot(dx, dy);
+            closest.push({ i: i, dist: dist });
+            if (dist < HOVER_RADIUS && dist > 0.001) {
+              const strength = 1 - dist / HOVER_RADIUS;
+              targetX = n.bx + (dx / dist) * (strength * 18);
+              targetY = n.by + (dy / dist) * (strength * 18);
+              targetHeat = strength;
+            }
+          }
+
+          n.x += (targetX - n.x) * 0.18;
+          n.y += (targetY - n.y) * 0.18;
+          n.heat += (targetHeat - n.heat) * 0.18;
+
+          if (
+            Math.abs(targetX - n.x) > 0.05 ||
+            Math.abs(targetY - n.y) > 0.05 ||
+            Math.abs(targetHeat - n.heat) > 0.01
+          ) {
+            moving = true;
+          } else {
+            n.x = targetX;
+            n.y = targetY;
+            n.heat = targetHeat;
+          }
+        }
+
+        ctx.clearRect(0, 0, width, height);
+        ctx.lineWidth = 1;
+
+        for (let e = 0; e < edges.length; e++) {
+          const a = nodes[edges[e][0]];
+          const b = nodes[edges[e][1]];
+          const heat = Math.max(a.heat, b.heat);
+          ctx.strokeStyle = mixColor(heat);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+
+        if (mouse.active && closest.length > 0) {
+          closest.sort(function (a, b) { return a.dist - b.dist; });
+          const count = Math.min(CURSOR_LINKS, closest.length);
+          ctx.strokeStyle = '#4ADE80';
+          for (let k = 0; k < count; k++) {
+            const n = nodes[closest[k].i];
+            ctx.beginPath();
+            ctx.moveTo(mouse.x, mouse.y);
+            ctx.lineTo(n.x, n.y);
+            ctx.stroke();
+          }
+        }
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          const size = n.heat > 0.15 ? 7 : 5;
+          ctx.fillStyle = mixNodeColor(n.heat);
+          ctx.fillRect(Math.round(n.x - size / 2), Math.round(n.y - size / 2), size, size);
+        }
+
+        if (mouse.active || moving) {
+          rafId = window.requestAnimationFrame(step);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function schedule() {
+        if (rafId === null) {
+          rafId = window.requestAnimationFrame(step);
+        }
+      }
+
+      window.addEventListener('mousemove', function (e) {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+        schedule();
+      });
+
+      document.addEventListener('mouseleave', function () {
+        mouse.active = false;
+        schedule();
+      });
+
+      window.addEventListener('resize', function () {
+        buildGraph();
+        step();
+      });
+
+      buildGraph();
+      step();
+    })();
+  </script>
+
+
+</body></html>
